@@ -2,6 +2,8 @@ Updated 2024-08-15
 
 # Running `nc-multiplex` on Digital Ocean
 
+Here are instructions for creating a digital ocean droplet to run `nc-multiplex`.
+
 ## 1. Create a Droplet
 
 [https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04)
