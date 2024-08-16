@@ -259,6 +259,6 @@ pm2 reload all
 # OLD REFERENCES
 Older DO documentation can be found here:
 - [GEM-STEP instructions](https://github.com/theRAPTLab/gsgo/wiki/unsupported:-Digital-Ocean-Setup) — has detailed PM2 instructions, probably where Joshua got his do-start.sh script
-- [MEME instructions(https://github.com/theRAPTLab/meme-2023/wiki/Digital-Ocean-Deployment) copied over from NetCreate
+- [MEME instructions](https://github.com/theRAPTLab/meme-2023/wiki/Digital-Ocean-Deployment) copied over from NetCreate
 (I can’t find the original NetCreate instructions)
 - [Rough notes](https://github.com/netcreateorg/nc-multiplex/blob/dev/ReadMe.md#installing-in-the-cloud) in nc-multiplex
