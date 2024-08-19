@@ -215,9 +215,9 @@ less /etc/systemd/system/pm2-root.service
 ```
 ...you might see...
 ```
-ExecStart=/root/.nvm/versions/node/v18.16.0/lib/node_modules/pm2/bin/pm2 resurrect
-ExecReload=/root/.nvm/versions/node/v18.16.0/lib/node_modules/pm2/bin/pm2 reload all
-ExecStop=/root/.nvm/versions/node/v18.16.0/lib/node_modules/pm2/bin/pm2 kill
+ExecStart=/root/.nvm/versions/node/*v18.16.0*/lib/node_modules/pm2/bin/pm2 resurrect
+ExecReload=/root/.nvm/versions/node/*v18.16.0*/lib/node_modules/pm2/bin/pm2 reload all
+ExecStop=/root/.nvm/versions/node/*v18.16.0*/lib/node_modules/pm2/bin/pm2 kill
 ```
 NOTE the PM2 service references a different version.
 
