@@ -157,7 +157,12 @@ If you want to use a custom script like  `do-start.sh`
 #!/bin/bash
 
 echo "Starting nc-multiplex..."
-node nc-multiplex.js > log.txt
+# old command erases log
+# node nc-multiplex > log.txt
+
+# new command appends to log, and captures stderr too
+# note that this is a different file than above
+node nc-multiplex-sri >> log.txt 2>&1
 ```
 Then set `pm2` to use the script, e.g.
 ```bash
@@ -189,7 +194,6 @@ In our testing, a DO droplet with 512MB was not adequate for running nc-multiple
 #### systemctl
 It's easy to screw up `systemctl` services.  To review which systemctl services may have been inadvertently set up:
 `systemctl list-units --type=service`
-
 
 #### PM2 -- Remove bad service
 If you've been running a droplet for a long time, it's possible some of your libraries can be out of date.  In particular, if you use `pm2` to set up the startup services and have not updated them in a while, your `pm2` service might not be accurate. 
@@ -253,6 +257,28 @@ pm2 start nc-multiplex.js
 pm2 startup systemd
 pm2 save
 pm2 reload all
+```
+
+
+#### Changing your PM2 `nc-multiplex.js` script
+If you modify your existing start PM2 start script (e.g. `pm2 start do-start.sh` or `pm2 start nc-multiplex.js`), you should be able to just reboot the server and pm2 will run the updated script.
+
+However, if you want to switch from one start script to a different start script (e.g. you set up pm2 with `pm2 start nc-multiplex.js` and then pulled a new branch with the `start.sh` script, you'll need to go through the "start up a new service" routine, e.g.
+```
+pm2 list                  # nc-multiplex
+pm2 delete nc-multiplex
+pm2 start start.sh
+pm2 save
+pm2 reload all
+reboot
+```
+
+#### Restarting `nc-multiplex.js`
+If you update the `nc-multiplex` repo, and specifically, if you update the `nc-multiplex.js` script, you'll need to re-run `pm2` and the  `start-nc-multiplex.sh` shell script to restart `nc-multiplex.js`.  Otherwise the old code will continue to run.
+```
+pm2 list                      # check running script
+pm2 stop start-nc-multiplex
+pm2 start start-nc-multiplex
 ```
 
 
