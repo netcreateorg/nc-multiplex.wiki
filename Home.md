@@ -1,4 +1,4 @@
-Updated 2024-08-15
+Updated 2024-09-17
 
 # Running `nc-multiplex` on Digital Ocean
 
@@ -281,6 +281,22 @@ pm2 stop start-nc-multiplex
 pm2 start start-nc-multiplex
 ```
 
+#### Updating `netcreate-itest`
+If you update `netcreate-itest` repo, you need to rebuild the app and restart graphs.
+```
+cd nc-multiplex/netcreate-itest
+git fetch
+git checkout dev-next
+git pull
+npm run package
+# stop all graphs
+
+# Restart nc-multiplex
+pm2 stop start-nc-multiplex
+pm2 start start-nc-multiplex
+
+# Re-open any graphs
+```
 
 # OLD REFERENCES
 Older DO documentation can be found here:
