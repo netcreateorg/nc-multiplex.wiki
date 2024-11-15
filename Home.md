@@ -55,6 +55,10 @@ nvm install
 nvm use
 npm ci
 ```
+If you have other versions of node installed, it can be useful to set a default node version, especially if you're often rebooting or taking other actions that might leave you with a different default node version.  Use the `nvm alias default` command, e.g.:
+```
+nvm alias default 18.20.04
+```
     
 ## 5. Install Net.Create
 Assuming we're still in the ~/nc-multiplex directory
