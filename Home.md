@@ -292,6 +292,7 @@ cd nc-multiplex/netcreate-itest
 git fetch
 git checkout dev-next
 git pull
+npm ci
 npm run package
 # stop all graphs
 
