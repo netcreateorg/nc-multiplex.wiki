@@ -149,14 +149,14 @@ After you've made sure that everything is running correctly, set up PM2 so nc-mu
 [https://www.digitalocean.com/community/tutorials/how-to-set-up-a-node-js-application-for-production-on-ubuntu-18-04](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-node-js-application-for-production-on-ubuntu-18-04)
 ```bash
 npm install pm2@latest -g
-pm2 start nc-multiplex.js
+pm2 start start-nc-multiplex.sh
 pm2 startup systemd
 pm2 save
 
 pm2 reload all
 ```
 
-If you want to use a custom script like  `do-start.sh`
+If you want to use a custom script like  `start-nc-multiplex.sh`
 ```
 #!/bin/bash
 
@@ -171,7 +171,7 @@ node nc-multiplex-sri >> log.txt 2>&1
 Then set `pm2` to use the script, e.g.
 ```bash
 npm install pm2@latest -g
-pm2 start do-start.sh
+pm2 start start-nc-multiplex.sh
 pm2 startup systemd
 pm2 save
 pm2 reload all
